@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8d8c3">
+<meta name="robots" content="noindex, nofollow">
+<title></title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg__photo"></div>
+  <div class="bg__scrim"></div>
+  <div class="bg__hearts" id="bg-hearts"></div>
+</div>
+
+<div class="atmos" aria-hidden="true">
+  <span class="bokeh bokeh--1"></span>
+  <span class="bokeh bokeh--2"></span>
+  <span class="bokeh bokeh--3"></span>
+</div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<!-- ============ ENTRY GATE ============ -->
+<section class="gate gate--lock" id="gate">
+  <button class="gate__tap" id="gate-tap" type="button" aria-label="ادخل الكود"></button>
+  <div class="gate__inner">
+    <form class="gate__form" id="gate-form" novalidate>
+      <div class="pins" id="pins">
+        <span class="pin" data-i="0"><i></i></span>
+        <span class="pin" data-i="1"><i></i></span>
+        <span class="pin" data-i="2"><i></i></span>
+        <span class="pin" data-i="3"><i></i></span>
+      </div>
+      <input class="gate__input" id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="4" dir="ltr" aria-label="كلمة السر" aria-describedby="gate-msg">
+    </form>
+    <p class="gate__msg" id="gate-msg" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+<canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+
+<!-- ============ SITE ============ -->
+<div class="site" id="site" aria-hidden="true">
+
+  <header class="hero">
+    <p class="latin-mark latin-mark--hero">DAFA</p>
+    <h1 class="wordmark" id="hero-wordmark">دفا</h1>
+    <span class="rule rule--hero" aria-hidden="true"><i></i></span>
+    <a class="scroll-hint" href="#gallery" aria-label="انزل للصور">
+      <span class="scroll-hint__line" aria-hidden="true"></span>
+      <span class="scroll-hint__chev" aria-hidden="true"></span>
+    </a>
+  </header>
+
+  <main class="gallery-wrap" id="gallery">
+    <div class="gallery-head">
+      <h2 class="gallery-head__title">لحظاتنا</h2>
+      <p class="gallery-head__hint">دوس على أي صورة أو فيديو</p>
+    </div>
+
+    <div class="gallery">
+
+      <figure class="item item--1" tabindex="0" role="button" aria-label="افتح الرسالة الأولى">
+        <span class="item__frame">
+          <img class="item__media" data-e="p1" width="720" height="1280" alt="" loading="lazy" decoding="async">
+          <span class="item__num">٠١</span>
+          <span class="item__glow" aria-hidden="true"></span>
+        </span>
+        <div class="item__msg" hidden></div>
+      </figure>
+
+      <figure class="item item--2" tabindex="0" role="button" aria-label="افتح الرسالة الثانية">
+        <span class="item__frame">
+          <img class="item__media" data-e="p2" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+          <span class="item__num">٠٢</span>
+          <span class="item__glow" aria-hidden="true"></span>
+        </span>
+        <div class="item__msg" hidden></div>
+      </figure>
+
+      <figure class="item item--3" tabindex="0" role="button" aria-label="افتح الرسالة الثالثة">
+        <span class="item__frame">
+          <img class="item__media" data-e="p3" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+          <span class="item__num">٠٣</span>
+          <span class="item__glow" aria-hidden="true"></span>
+        </span>
+        <div class="item__msg" hidden></div>
+      </figure>
+
+      <figure class="item item--4 item--video" tabindex="0" role="button" aria-label="افتح الرسالة الرابعة">
+        <span class="item__frame">
+          <video class="item__media" data-e="vid" data-poster="p0" width="720" height="1280" muted loop playsinline autoplay preload="metadata"></video>
+          <span class="item__num">٠٤</span>
+          <span class="item__glow" aria-hidden="true"></span>
+          <button class="video-sound" type="button" aria-pressed="false" aria-label="صوت الفيديو">♪</button>
+        </span>
+        <div class="item__msg" hidden></div>
+      </figure>
+
+      <figure class="item item--5" tabindex="0" role="button" aria-label="افتح الرسالة الخامسة">
+        <span class="item__frame">
+          <img class="item__media" data-e="p4" width="720" height="1280" alt="" loading="lazy" decoding="async">
+          <span class="item__num">٠٥</span>
+          <span class="item__glow" aria-hidden="true"></span>
+        </span>
+        <div class="item__msg" hidden></div>
+      </figure>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span class="rule rule--foot" aria-hidden="true"><i></i></span>
+    <p class="foot__mark foot__mark--line">صنع بكل حب لصاحبه الحب</p>
+  </footer>
+
+</div>
+
+<!-- ============ MESSAGE CARD ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="card-text" aria-hidden="true" hidden>
+  <div class="lightbox__scrim" data-close></div>
+  <article class="card" id="card">
+    <button class="card__close" type="button" data-close aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="card__index" id="card-index">٠١ / ٠٥</p>
+    <p class="card__text" id="card-text"></p>
+  </article>
+</div>
+
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="كتم الموسيقى" hidden>
+  <svg class="music__on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg>
+  <svg class="music__off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/><path class="slash" d="M4 20L20 4"/></svg>
+</button>
+
+<audio id="song" src="assets/6b1f84c9d0a3.mp3" loop preload="auto"></audio>
+
+<script type="application/json" id="enc">{"v":3,"iter":210000,"salt":"zTBrNRfEs8jyahuEE/ej5g==","items":[{"iv":"eKwi87k8BRpTmC5b","ct":"xOvjWUlZPVAEELOe7OrIgjAnitOKgoDFiw8yIuvLnbwer6502O1buH/aBGCBPMSTMXaYtHtfNYU26UXFfzUz6uG7k02EaG+3og1ZpOrn50YkLj1HH6Bk4HNlEUnFLfcdr+fsD5g="},{"iv":"oKIBgw3I8Pn2OOQg","ct":"doE+L70VBJwm+VDfMO5JkNkisEUJi2+pX65Co8L1HgwJJc/N/FRqfinwhOG8EP8YS+1bDnQYHROA/hZzeHG91cRf0HQ17nA+rfwtMw=="},{"iv":"KGtrd0ZHT6ZfClRe","ct":"lAYaNqSOEJgP3O9iRRJaccecUagXa44VU/z05HOngd1IJ7GcBj6mIj5Wh/aLtulIJOEwgJgt0jkgoJaDcODHHsVfMS9LCRl/gw0JOWm+Hun8qkAfnRFq4Lc="},{"iv":"8znAfo5CCyU31Bj7","ct":"2IXMxUta8ixBz8smCXck5IPdg8StJ50pS35EehWTdxmWLRNGHWF47ggmHJDhWM/nAGIk/RWq6OitW3XuXLXxehWTFa3/O1U8j9kq9jAdQKR62bPZYXrE"},{"iv":"5XFaxe9G9T5TvZGl","ct":"4cXl4oXYx3445aqTvU5eX3tB/jfKpBWB8LaCdIHB3qlLmlIs5hnP9+oDuw7+wxZY6GD57TDiHCJoIMq8IGJSQ6t4AEONx8WyClgJwIml/5LT73dyCN3cHGnKuRwT3RmYGGgq5uQWtTN7b5UXNkJYCgbxpQ/SBSJq5g=="}],"media":[{"k":"bg","f":"e1.bin","m":"image/jpeg","iv":"RsVTTLHzIRfINhYN"},{"k":"p1","f":"e2.bin","m":"image/jpeg","iv":"mJj2w328TeiUOVHg"},{"k":"p2","f":"e3.bin","m":"image/jpeg","iv":"D6T5mL0mojuzMvX8"},{"k":"p3","f":"e4.bin","m":"image/jpeg","iv":"zCyYdupMDKsxPdyq"},{"k":"p4","f":"e5.bin","m":"image/jpeg","iv":"IkTShw51ZtReozTl"},{"k":"p0","f":"e6.bin","m":"image/jpeg","iv":"liQY8nqQhBB2RITu"},{"k":"vid","f":"e7.bin","m":"video/mp4","iv":"XAablEkQnWJ17dGD"}]}</script>
+<script src="app.js"></script>
+</body>
+</html>
